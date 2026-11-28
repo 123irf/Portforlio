@@ -130,7 +130,7 @@ export default function Portfolio() {
         </nav>
 
         {/* Hero */}
-        <section className="relative min-h-[calc(100svh-72px)] flex items-start md:items-center px-4 sm:px-6 pt-16 pb-12 sm:py-20 overflow-hidden">
+        <section className="relative min-h-[calc(100svh-72px)] flex items-start px-4 sm:px-6 pt-16 pb-12 sm:pt-16 md:pt-0 md:pb-12 overflow-hidden">
           <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_12%_8%,rgba(0,112,255,0.16),transparent_38%)]" />
 
           <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16 lg:gap-24">

@@ -208,7 +208,7 @@ export default function HangingBadge({ className = '' }) {
           <div
             className="w-[29px] sm:w-[36px] md:w-[41px] lg:w-[45px] ml-[calc(50%+5px)] sm:ml-[calc(50%+7px)] md:ml-[calc(50%+8px)] lg:ml-[calc(50%+8px)] -translate-x-1/2"
             style={{
-              height: '80px',
+              height: 'clamp(160px, 18vh, 220px)',
               background: 'linear-gradient(90deg, #1560b8 0%, #1e78d8 15%, #2680eb 50%, #2a85ee 85%, #1e6fd0 100%)',
               borderRadius: '4px 4px 0 0',
               boxShadow: 'inset -3px 0 6px rgba(0,0,0,0.15), inset 3px 0 4px rgba(255,255,255,0.06)',

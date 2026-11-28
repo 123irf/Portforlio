@@ -18,18 +18,12 @@ export default function HangingBadge({ className = '' }) {
     rotZ: 0,
     transX: 0,
     transY: 0,
-    glareX: 50,
-    glareY: 50,
-    glareOpacity: 0,
     // Target values
     targetRotX: 0,
     targetRotY: 0,
     targetRotZ: 0,
     targetTransX: 0,
     targetTransY: 0,
-    targetGlareX: 50,
-    targetGlareY: 50,
-    targetGlareOpacity: 0,
     // Physics release oscillation
     releasing: false,
     releaseTime: 0,
@@ -72,9 +66,6 @@ export default function HangingBadge({ className = '' }) {
         s.rotZ += (s.targetRotZ - s.rotZ) * springSpeed;
         s.transX += (s.targetTransX - s.transX) * springSpeed;
         s.transY += (s.targetTransY - s.transY) * springSpeed;
-        s.glareX += (s.targetGlareX - s.glareX) * 0.12;
-        s.glareY += (s.targetGlareY - s.glareY) * 0.12;
-        s.glareOpacity += (s.targetGlareOpacity - s.glareOpacity) * 0.1;
 
         if (s.isInteracting || s.releasing || Math.abs(s.rotZ) > 0.05 || Math.abs(s.transX) > 0.1) {
           cardEl.style.transform = `
@@ -91,12 +82,6 @@ export default function HangingBadge({ className = '' }) {
           cardEl.style.animationPlayState = 'running';
         }
 
-        // Update glare overlay
-        const glareEl = cardEl.querySelector('.card-holographic-glare');
-        if (glareEl) {
-          glareEl.style.opacity = s.glareOpacity.toFixed(2);
-          glareEl.style.background = `radial-gradient(circle at ${s.glareX.toFixed(1)}% ${s.glareY.toFixed(1)}%, rgba(255,255,255,0.45) 0%, rgba(56,189,248,0.2) 32%, transparent 65%)`;
-        }
       }
 
       animFrameRef.current = requestAnimationFrame(loop);
@@ -146,9 +131,6 @@ export default function HangingBadge({ className = '' }) {
       s.targetTransY = Math.abs(normX) * 2;
     }
 
-    s.targetGlareX = (x / rect.width) * 100;
-    s.targetGlareY = (y / rect.height) * 100;
-    s.targetGlareOpacity = 0.85;
   }, []);
 
   const handleMouseEnter = useCallback(() => {
@@ -167,7 +149,6 @@ export default function HangingBadge({ className = '' }) {
     s.targetRotZ = 0;
     s.targetTransX = 0;
     s.targetTransY = 0;
-    s.targetGlareOpacity = 0;
   }, []);
 
   // Drag start
@@ -175,7 +156,6 @@ export default function HangingBadge({ className = '' }) {
     const s = stateRef.current;
     s.isDragging = true;
     s.releasing = false;
-    setIsClicking(true);
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
     const clientY = e.touches ? e.touches[0].clientY : e.clientY;
     s.dragStartX = clientX - s.transX;
@@ -184,7 +164,6 @@ export default function HangingBadge({ className = '' }) {
 
   // Drag end
   const handleDragEnd = () => {
-    setIsClicking(false);
     const s = stateRef.current;
     if (s.isDragging) {
       s.isDragging = false;
@@ -192,11 +171,6 @@ export default function HangingBadge({ className = '' }) {
       s.releaseTime = 0;
       s.releaseAmplitude = s.rotZ || 12;
     }
-  };
-
-  // Click toggle
-  const handleClick = () => {
-    setShadowRemoved((prev) => !prev);
   };
 
   // Touch handlers
@@ -248,12 +222,6 @@ export default function HangingBadge({ className = '' }) {
             alt="Mohd Irfan - Full Stack Developer ID Badge"
             draggable={false}
             className="w-[280px] sm:w-[340px] md:w-[390px] lg:w-[425px] h-auto object-contain outline-none select-none filter-none drop-shadow-none relative z-[2]"
-          />
-
-          {/* Dynamic Specular / Holographic Glare overlay on the badge card */}
-          <div
-            className="card-holographic-glare absolute inset-0 pointer-events-none rounded-[36px] mix-blend-screen transition-opacity duration-300"
-            style={{ opacity: 0 }}
           />
         </div>
       </div>

@@ -4,13 +4,13 @@ import {
   LuUpload,
   LuLink,
   LuGithub,
-  LuVideo,
+  LuImage,
   LuSparkles,
   LuCheck,
   LuTrash2,
   LuRefreshCw,
 } from 'react-icons/lu';
-import { storeVideoBlob, getVideoBlob } from '../utils/videoStorage';
+import { storeImageBlob, getImageBlob } from '../utils/videoStorage';
 
 export default function ProjectModal({
   isOpen,
@@ -23,11 +23,11 @@ export default function ProjectModal({
   const [link, setLink] = useState('');
   const [github, setGithub] = useState('');
   const [tagsInput, setTagsInput] = useState('');
-  const [videoMode, setVideoMode] = useState('upload'); // 'upload' | 'url'
-  const [videoUrl, setVideoUrl] = useState('');
-  const [videoFile, setVideoFile] = useState(null);
-  const [videoPreviewSrc, setVideoPreviewSrc] = useState('');
-  const [existingVideoKey, setExistingVideoKey] = useState('');
+  const [imageMode, setImageMode] = useState('upload');
+  const [imageUrl, setImageUrl] = useState('');
+  const [imageFile, setImageFile] = useState(null);
+  const [imagePreviewSrc, setImagePreviewSrc] = useState('');
+  const [existingImageKey, setExistingImageKey] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -45,31 +45,33 @@ export default function ProjectModal({
       setLink(initialData.link || '');
       setGithub(initialData.github || '');
       setTagsInput(Array.isArray(initialData.tags) ? initialData.tags.join(', ') : '');
+      setImageFile(null);
 
-      if (initialData.video) {
-        if (initialData.video.startsWith('idb:')) {
-          setVideoMode('upload');
-          setExistingVideoKey(initialData.video);
-          // Load preview from IndexedDB
-          const key = initialData.video.replace('idb:', '');
-          getVideoBlob(key).then((blob) => {
+      if (initialData.image) {
+        if (initialData.image.startsWith('idb:')) {
+          setImageMode('upload');
+          setImageUrl('');
+          setImagePreviewSrc('');
+          setExistingImageKey(initialData.image);
+          const key = initialData.image.replace('idb:', '');
+          getImageBlob(key).then((blob) => {
             if (blob) {
               const url = URL.createObjectURL(blob);
               previewBlobUrlRef.current = url;
-              setVideoPreviewSrc(url);
+              setImagePreviewSrc(url);
             }
           });
         } else {
-          setVideoMode('url');
-          setVideoUrl(initialData.video);
-          setVideoPreviewSrc(initialData.video);
-          setExistingVideoKey('');
+          setImageMode('url');
+          setImageUrl(initialData.image);
+          setImagePreviewSrc(initialData.image);
+          setExistingImageKey('');
         }
       } else {
-        setVideoMode('upload');
-        setVideoUrl('');
-        setVideoPreviewSrc('');
-        setExistingVideoKey('');
+        setImageMode('upload');
+        setImageUrl('');
+        setImagePreviewSrc('');
+        setExistingImageKey('');
       }
     } else {
       // New project default state
@@ -78,11 +80,11 @@ export default function ProjectModal({
       setLink('');
       setGithub('');
       setTagsInput('');
-      setVideoMode('upload');
-      setVideoUrl('');
-      setVideoFile(null);
-      setVideoPreviewSrc('');
-      setExistingVideoKey('');
+      setImageMode('upload');
+      setImageUrl('');
+      setImageFile(null);
+      setImagePreviewSrc('');
+      setExistingImageKey('');
     }
 
     return () => {
@@ -107,21 +109,21 @@ export default function ProjectModal({
   const handleFileChange = (file) => {
     if (!file) return;
 
-    if (!file.type.startsWith('video/')) {
-      setErrorMsg('Please select a valid video file (MP4, WebM, MOV, OGG).');
+    if (!file.type.startsWith('image/')) {
+      setErrorMsg('Please select a valid image file (PNG, JPG, WebP, or GIF).');
       return;
     }
 
     setErrorMsg('');
-    setVideoFile(file);
+    setImageFile(file);
 
     if (previewBlobUrlRef.current) {
       URL.revokeObjectURL(previewBlobUrlRef.current);
     }
     const localUrl = URL.createObjectURL(file);
     previewBlobUrlRef.current = localUrl;
-    setVideoPreviewSrc(localUrl);
-    setExistingVideoKey('');
+    setImagePreviewSrc(localUrl);
+    setExistingImageKey('');
   };
 
   const handleDrop = (e) => {
@@ -131,15 +133,15 @@ export default function ProjectModal({
     if (file) handleFileChange(file);
   };
 
-  const clearVideo = () => {
+  const clearImage = () => {
     if (previewBlobUrlRef.current) {
       URL.revokeObjectURL(previewBlobUrlRef.current);
       previewBlobUrlRef.current = null;
     }
-    setVideoFile(null);
-    setVideoUrl('');
-    setVideoPreviewSrc('');
-    setExistingVideoKey('');
+    setImageFile(null);
+    setImageUrl('');
+    setImagePreviewSrc('');
+    setExistingImageKey('');
   };
 
   const handleSubmit = async (e) => {
@@ -153,17 +155,16 @@ export default function ProjectModal({
       setIsSaving(true);
       setErrorMsg('');
 
-      let finalVideo = '';
+      let finalImage = '';
 
-      if (videoFile) {
-        // Save new file to IndexedDB
-        const key = `vid_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`;
-        await storeVideoBlob(key, videoFile);
-        finalVideo = `idb:${key}`;
-      } else if (existingVideoKey) {
-        finalVideo = existingVideoKey;
-      } else if (videoMode === 'url' && videoUrl.trim()) {
-        finalVideo = videoUrl.trim();
+      if (imageFile) {
+        const key = `img_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`;
+        await storeImageBlob(key, imageFile);
+        finalImage = `idb:${key}`;
+      } else if (existingImageKey) {
+        finalImage = existingImageKey;
+      } else if (imageMode === 'url' && imageUrl.trim()) {
+        finalImage = imageUrl.trim();
       }
 
       // Parse tags
@@ -178,7 +179,7 @@ export default function ProjectModal({
         description: description.trim(),
         link: link.trim(),
         github: github.trim(),
-        video: finalVideo,
+        image: finalImage,
         tags,
       };
 
@@ -186,7 +187,7 @@ export default function ProjectModal({
       onClose();
     } catch (err) {
       console.error('Failed to save project:', err);
-      setErrorMsg('Error saving video. Please try again.');
+      setErrorMsg('Error saving image. Please try again.');
     } finally {
       setIsSaving(false);
     }
@@ -210,7 +211,7 @@ export default function ProjectModal({
                 {initialData ? 'Edit Project' : 'Add New Project'}
               </h3>
               <p className="text-xs text-gray-400">
-                Configure project URL, live demo, and autoplay showcase video
+                Configure project details and showcase image
               </p>
             </div>
           </div>
@@ -306,21 +307,21 @@ export default function ProjectModal({
             />
           </div>
 
-          {/* Video Showcase Section */}
+          {/* Project Image Section */}
           <div className="rounded-2xl border border-white/10 bg-black/40 p-4 space-y-3">
             <div className="flex items-center justify-between">
               <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-300">
-                <LuVideo className="h-4 w-4" />
-                <span>Autoplay Showcase Video</span>
+                <LuImage className="h-4 w-4" />
+                <span>Project Showcase Image</span>
               </label>
 
               {/* Toggle Upload vs URL */}
               <div className="flex items-center rounded-lg bg-black/60 p-0.5 border border-white/10 text-xs">
                 <button
                   type="button"
-                  onClick={() => setVideoMode('upload')}
+                  onClick={() => setImageMode('upload')}
                   className={`rounded-md px-3 py-1 font-medium transition-colors ${
-                    videoMode === 'upload'
+                    imageMode === 'upload'
                       ? 'bg-sky-500 text-white shadow'
                       : 'text-gray-400 hover:text-white'
                   }`}
@@ -329,25 +330,25 @@ export default function ProjectModal({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setVideoMode('url')}
+                  onClick={() => setImageMode('url')}
                   className={`rounded-md px-3 py-1 font-medium transition-colors ${
-                    videoMode === 'url'
+                    imageMode === 'url'
                       ? 'bg-sky-500 text-white shadow'
                       : 'text-gray-400 hover:text-white'
                   }`}
                 >
-                  Video URL
+                  Image URL
                 </button>
               </div>
             </div>
 
-            {/* Video Input Based on Mode */}
-            {videoMode === 'upload' ? (
+            {/* Image Input Based on Mode */}
+            {imageMode === 'upload' ? (
               <div>
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept="video/mp4,video/webm,video/ogg,video/quicktime,video/*"
+                  accept="image/*"
                   onChange={(e) => {
                     const f = e.target.files?.[0];
                     if (f) handleFileChange(f);
@@ -355,7 +356,7 @@ export default function ProjectModal({
                   className="hidden"
                 />
 
-                {!videoPreviewSrc ? (
+                {!imagePreviewSrc ? (
                   <div
                     onClick={() => fileInputRef.current?.click()}
                     onDragOver={(e) => e.preventDefault()}
@@ -366,10 +367,10 @@ export default function ProjectModal({
                       <LuUpload className="h-6 w-6" />
                     </div>
                     <p className="text-sm font-semibold text-white">
-                      Click to browse or drag & drop video
+                      Click to browse or drag & drop an image
                     </p>
                     <p className="text-xs text-gray-400 mt-1">
-                      Supports MP4, WebM, MOV. Video will autoplay on the project card.
+                      Supports PNG, JPG, WebP, and GIF images.
                     </p>
                   </div>
                 ) : null}
@@ -378,49 +379,42 @@ export default function ProjectModal({
               <div>
                 <input
                   type="url"
-                  value={videoUrl}
+                  value={imageUrl}
                   onChange={(e) => {
-                    setVideoUrl(e.target.value);
-                    setVideoPreviewSrc(e.target.value);
-                    setVideoFile(null);
-                    setExistingVideoKey('');
+                    setImageUrl(e.target.value);
+                    setImagePreviewSrc(e.target.value);
+                    setImageFile(null);
+                    setExistingImageKey('');
                   }}
-                  placeholder="https://example.com/demo.mp4 or /videos/project.mp4"
+                  placeholder="https://example.com/project-screenshot.webp"
                   className="w-full rounded-xl border border-white/15 bg-black/60 px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-sky-400 focus:outline-none focus:ring-1 focus:ring-sky-400"
                 />
               </div>
             )}
 
-            {/* Live Autoplay Video Preview */}
-            {videoPreviewSrc && (
+            {/* Image Preview */}
+            {imagePreviewSrc && (
               <div className="relative mt-3 rounded-xl overflow-hidden border border-sky-500/30 bg-black aspect-video">
-                <video
-                  src={videoPreviewSrc}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="h-full w-full object-cover"
-                />
+                <img src={imagePreviewSrc} alt="Project preview" className="h-full w-full object-cover" />
                 <div className="absolute top-2 left-2 flex items-center gap-1.5 rounded-full bg-black/75 backdrop-blur-md px-2.5 py-1 text-[11px] font-semibold text-sky-300 border border-sky-500/30">
                   <span className="h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse"></span>
-                  <span>Autoplay Live Preview</span>
+                  <span>Image Preview</span>
                 </div>
 
                 <div className="absolute top-2 right-2 flex items-center gap-1.5">
                   <button
                     type="button"
-                    onClick={clearVideo}
-                    title="Remove Video"
+                    onClick={clearImage}
+                    title="Remove Image"
                     className="flex h-6 w-6 items-center justify-center rounded-full bg-red-500/80 text-white hover:bg-red-500 transition-colors"
                   >
                     <LuTrash2 className="h-3 w-3" />
                   </button>
                 </div>
 
-                {videoFile && (
+                {imageFile && (
                   <div className="absolute bottom-2 left-2 rounded-lg bg-black/80 px-2 py-0.5 text-[11px] text-gray-300 border border-white/10">
-                    {videoFile.name} ({(videoFile.size / (1024 * 1024)).toFixed(1)} MB)
+                    {imageFile.name} ({(imageFile.size / (1024 * 1024)).toFixed(1)} MB)
                   </div>
                 )}
               </div>

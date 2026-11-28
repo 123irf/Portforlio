@@ -5,19 +5,17 @@ import {
   LuCalendarDays,
   LuMapPin,
   LuExternalLink,
-  LuGithub,
   LuMenu,
   LuX,
 } from 'react-icons/lu';
 import Skills from './Skills';
 import HangingBadge from './components/HangingBadge';
-import ProjectVideoPlayer from './components/ProjectVideoPlayer';
+import ProjectImageUploader from './components/ProjectImageUploader';
 import ProjectModal from './components/ProjectModal';
 import PortfolioChatbot from './components/PortfolioChatbot';
 import {
   loadProjectsFromStorage,
   saveProjectsToStorage,
-  resetProjectsStorage,
 } from './utils/videoStorage';
 
 export default function Portfolio() {
@@ -25,7 +23,6 @@ export default function Portfolio() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [projectsList, setProjectsList] = useState(() => loadProjectsFromStorage());
   const [modalOpen, setModalOpen] = useState(false);
-  const [editingProject, setEditingProject] = useState(null);
 
   const navItems = [
     ['about', 'About'],
@@ -35,11 +32,7 @@ export default function Portfolio() {
     ['contact', 'Contact'],
   ];
 
-  const handleOpenAdd = () => {
-    setEditingProject(null);
-    setModalOpen(true);
-  };
-
+ 
   const handleSaveProject = (projectData) => {
     let updated;
     const exists = projectsList.some((p) => p.id === projectData.id);
@@ -52,20 +45,15 @@ export default function Portfolio() {
     saveProjectsToStorage(updated);
   };
 
-  const handleVideoChange = (projectId, newVideoSrc) => {
+  const handleImageChange = (projectId, newImageSrc) => {
     const updated = projectsList.map((p) =>
-      p.id === projectId ? { ...p, video: newVideoSrc } : p
+      p.id === projectId ? { ...p, image: newImageSrc } : p
     );
     setProjectsList(updated);
     saveProjectsToStorage(updated);
   };
 
-  const handleResetDefaults = async () => {
-    if (window.confirm('Reset all projects back to default showcase projects?')) {
-      const defaults = await resetProjectsStorage();
-      setProjectsList([...defaults]);
-    }
-  };
+
 
   return (
     <>
@@ -284,7 +272,7 @@ export default function Portfolio() {
                   Projects
                 </h2>
                 <p className="mt-2 text-sm sm:text-base text-gray-400 max-w-xl">
-                  Explore production applications with autoplay video previews, technology stacks, and direct project links.
+                  Explore production applications with project images, technology stacks, and direct project links.
                 </p>
               </div>
 
@@ -300,11 +288,12 @@ export default function Portfolio() {
                   {/* Subtle Background Glow */}
                   <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(0,112,255,0.12),transparent_60%)] opacity-70 group-hover:opacity-100 transition duration-500" />
 
-                  {/* Autoplay Video Player */}
+                  {/* Project Image */}
                   <div className="relative p-3 pb-0">
-                    <ProjectVideoPlayer
+                    <ProjectImageUploader
+                      key={`${project.id || project.title}:${project.image || ''}`}
                       project={project}
-                      onVideoChange={(newSrc) => handleVideoChange(project.id, newSrc)}
+                      onImageChange={(newSrc) => handleImageChange(project.id, newSrc)}
                     />
                   </div>
 
@@ -350,18 +339,6 @@ export default function Portfolio() {
                         </a>
                       )}
 
-                      {project.github && (
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/5 px-3.5 py-2 text-xs sm:text-sm font-medium text-gray-200 hover:bg-white hover:text-black transition duration-300 cursor-pointer"
-                        >
-                          <LuGithub className="h-4 w-4" />
-                          <span>Code</span>
-                        </a>
-                      )}
-
                     </div>
                   </div>
                 </article>
@@ -372,7 +349,6 @@ export default function Portfolio() {
           {/* Project Modal (Add / Edit) */}
           <ProjectModal
             isOpen={modalOpen}
-            initialData={editingProject}
             onClose={() => setModalOpen(false)}
             onSave={handleSaveProject}
           />

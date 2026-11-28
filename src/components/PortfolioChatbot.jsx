@@ -181,7 +181,7 @@ export default function PortfolioChatbot() {
     {
       role: 'assistant',
       content:
-        "Hello! 👋 I'm Mohd Irfan's AI Assistant powered by Groq. Feel free to ask me anything about Irfan's background, full-stack skills, recent projects with video demos, or how to contact him!",
+        "Hello! 👋 I'm Mohd Irfan's AI Assistant powered by Groq. Feel free to ask me anything about Irfan's background, full-stack skills, recent projects, or how to contact him!",
     },
   ]);
 

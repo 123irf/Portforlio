@@ -1,14 +1,19 @@
-import kidzofiVideo from '../assets/kidzofi.mp4';
-import b2bVideo from '../assets/B2B.mp4';
-import jewelloryVideo from '../assets/Jewellory.mp4';
-import staffingVideo from '../assets/staffing-company.mp4';
+// IndexedDB and LocalStorage persistence for portfolio projects and uploaded images
+import ecommerceImage from '../assets/ecommerce.png';
+import erpImage from '../assets/ERP.png';
+import kidzofiImage from '../assets/kidzofi.png';
+import staffingImage from '../assets/Staffing.png';
 
-// IndexedDB and LocalStorage persistence for Portfolio Projects & Uploaded Videos
-
-const DB_NAME = 'PortfolioVideoDB';
+const DB_NAME = 'PortfolioImageDB';
 const DB_VERSION = 1;
-const STORE_NAME = 'videos';
+const STORE_NAME = 'images';
 const STORAGE_KEY = 'portfolio_custom_projects_v3';
+const DEFAULT_PROJECT_IMAGES = {
+  kidzofi: kidzofiImage,
+  'b2b-ecommerce': ecommerceImage,
+  'url-shortener': erpImage,
+  'staffing-app': staffingImage,
+};
 
 export const DEFAULT_PROJECTS = [
   {
@@ -18,7 +23,7 @@ export const DEFAULT_PROJECTS = [
       'Developed and maintained features for an educational platform with responsive UI, scalable backend integration, and user-focused functionality.',
     link: 'https://www.kidzofi.com/',
     github: '',
-    video: kidzofiVideo,
+    image: kidzofiImage,
     tags: ['React', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
   },
   {
@@ -28,7 +33,7 @@ export const DEFAULT_PROJECTS = [
       'Worked on a production-level B2B e-commerce platform with authentication, order workflows, payment integration, and shipment tracking.',
     link: 'https://www.befach.com',
     github: '',
-    video: b2bVideo,
+    image: ecommerceImage,
     tags: ['Next.js', 'Express', 'MySQL', 'Stripe API'],
   },
   {
@@ -38,7 +43,7 @@ export const DEFAULT_PROJECTS = [
       'Developed a jewelry ERP management solution with inventory tracking, order management, customer billing, and analytics.',
     link: 'https://jewellary-erp-api.vercel.app/login',
     github: 'https://github.com/123irf',
-    video: jewelloryVideo,
+    image: erpImage,
     tags: ['Node.js', 'MySQL', 'Redis', 'REST API'],
   },
   {
@@ -48,7 +53,7 @@ export const DEFAULT_PROJECTS = [
       'Engineered a comprehensive staffing and manpower solutions platform featuring specialized recruitment services, industry workforce allocation, and interactive client inquiry workflows.',
     link: 'https://staffing-app-nine.vercel.app/',
     github: 'https://github.com/123irf',
-    video: staffingVideo,
+    image: staffingImage,
     tags: ['React', 'JavaScript', 'Tailwind CSS', 'Vercel'],
   },
 ];
@@ -70,7 +75,7 @@ function openDB() {
   });
 }
 
-export async function storeVideoBlob(key, blob) {
+export async function storeImageBlob(key, blob) {
   try {
     const db = await openDB();
     return new Promise((resolve, reject) => {
@@ -81,12 +86,12 @@ export async function storeVideoBlob(key, blob) {
       req.onerror = () => reject(req.error);
     });
   } catch (err) {
-    console.error('Failed to store video in IndexedDB:', err);
+    console.error('Failed to store image in IndexedDB:', err);
     throw err;
   }
 }
 
-export async function getVideoBlob(key) {
+export async function getImageBlob(key) {
   try {
     const db = await openDB();
     return new Promise((resolve, reject) => {
@@ -97,12 +102,12 @@ export async function getVideoBlob(key) {
       req.onerror = () => reject(req.error);
     });
   } catch (err) {
-    console.error('Failed to get video from IndexedDB:', err);
+    console.error('Failed to get image from IndexedDB:', err);
     return null;
   }
 }
 
-export async function deleteVideoBlob(key) {
+export async function deleteImageBlob(key) {
   try {
     const db = await openDB();
     return new Promise((resolve, reject) => {
@@ -113,12 +118,12 @@ export async function deleteVideoBlob(key) {
       req.onerror = () => reject(req.error);
     });
   } catch (err) {
-    console.error('Failed to delete video from IndexedDB:', err);
+    console.error('Failed to delete image from IndexedDB:', err);
     return false;
   }
 }
 
-export async function clearAllStoredVideos() {
+export async function clearAllStoredImages() {
   try {
     const db = await openDB();
     return new Promise((resolve, reject) => {
@@ -129,7 +134,7 @@ export async function clearAllStoredVideos() {
       req.onerror = () => reject(req.error);
     });
   } catch (err) {
-    console.error('Failed to clear video DB:', err);
+    console.error('Failed to clear image DB:', err);
     return false;
   }
 }
@@ -164,11 +169,16 @@ export function loadProjectsFromStorage() {
                 'Engineered a comprehensive staffing and manpower solutions platform featuring specialized recruitment services, industry workforce allocation, and interactive client inquiry workflows.',
               link: 'https://staffing-app-nine.vercel.app/',
               github: project.github || 'https://github.com/123irf',
-              video: project.video === '/videos/project-food.mp4' || !project.video ? staffingVideo : project.video,
+              image: project.image || staffingImage,
               tags: ['React', 'JavaScript', 'Tailwind CSS', 'Vercel'],
             };
           }
-          return project;
+          const normalizedProject = {
+            ...project,
+            image: project.image || DEFAULT_PROJECT_IMAGES[project.id] || '',
+          };
+          delete normalizedProject.video;
+          return normalizedProject;
         });
 
         saveProjectsToStorage(projects);
@@ -193,7 +203,7 @@ export async function resetProjectsStorage() {
   try {
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem('portfolio_custom_projects_v2');
-    await clearAllStoredVideos();
+    await clearAllStoredImages();
   } catch (err) {
     console.error('Failed to reset storage:', err);
   }

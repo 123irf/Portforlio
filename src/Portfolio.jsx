@@ -147,19 +147,23 @@ export default function Portfolio() {
         </section>
 
         {/* About */}
-        <section id="about" className="py-16 sm:py-20 px-4 sm:px-6">
-          <div className="max-w-5xl mx-auto text-center">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-8">
+        <section id="about" className="py-14 sm:py-20 px-5 sm:px-6">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl font-bold text-center mb-6 sm:mb-8">
               About Me
             </h2>
 
-            <p className="text-base sm:text-lg md:text-xl leading-8 sm:leading-9 text-gray-400">
-              I am currently working as a Backend Developer at Befach
-              International, developing scalable APIs, authentication systems,
-              order workflows, and real-time shipment tracking features for B2B
-              applications. I am actively looking for Full Stack Developer
-              opportunities to contribute my backend expertise while expanding
-              my frontend development skills.
+            <p className="text-left sm:text-center text-base sm:text-lg md:text-xl leading-7 sm:leading-9 text-gray-300">
+              I am currently working as a{' '}
+              <span className="text-sky-400 font-semibold">Backend Developer</span>{' '}
+              at{' '}
+              <span className="text-sky-400 font-semibold">Befach International</span>,
+              developing scalable APIs, authentication systems, order workflows, and
+              real-time shipment tracking features for B2B applications. I am
+              actively looking for{' '}
+              <span className="text-sky-400 font-semibold">Full Stack Developer</span>{' '}
+              opportunities to contribute my backend expertise while expanding my
+              frontend development skills.
             </p>
           </div>
         </section>

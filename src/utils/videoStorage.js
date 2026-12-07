@@ -181,8 +181,10 @@ export function loadProjectsFromStorage() {
           return normalizedProject;
         });
 
-        saveProjectsToStorage(projects);
-        return projects;
+        const filteredProjects = projects.filter((p) => p.id !== 'gmail-inbox-cleaner');
+
+        saveProjectsToStorage(filteredProjects);
+        return filteredProjects;
       }
     }
   } catch (err) {

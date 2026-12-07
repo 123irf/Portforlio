@@ -1,57 +1,139 @@
-// import React from 'react';
 import { FiCircle } from 'react-icons/fi';
-import { LuCodeXml, LuServer, LuDatabase, LuSettings } from 'react-icons/lu';
+import {
+  LuSmartphone,
+  LuWebhook,
+  LuPlug,
+  LuListTodo,
+} from 'react-icons/lu';
+import {
+  SiReact,
+  SiJavascript,
+  SiHtml5,
+  SiCss,
+  SiNodedotjs,
+  SiExpress,
+  SiPython,
+  SiDjango,
+  SiFastapi,
+  SiLangchain,
+  SiLanggraph,
+  SiMysql,
+  SiPostgresql,
+  SiMongodb,
+  SiRabbitmq,
+  SiGithub,
+  SiPostman,
+} from 'react-icons/si';
+import { VscVscode } from 'react-icons/vsc';
+
+const SKILL_ICONS = {
+  'React.js': SiReact,
+  JavaScript: SiJavascript,
+  HTML5: SiHtml5,
+  CSS3: SiCss,
+  'Responsive Design': LuSmartphone,
+  'Node.js': SiNodedotjs,
+  'Express.js': SiExpress,
+  Python: SiPython,
+  Django: SiDjango,
+  FastAPI: SiFastapi,
+  LangChain: SiLangchain,
+  LangGraph: SiLanggraph,
+  'REST APIs': LuWebhook,
+  MySQL: SiMysql,
+  PostgreSQL: SiPostgresql,
+  MongoDB: SiMongodb,
+  RabbitMQ: SiRabbitmq,
+  BullMQ: LuListTodo,
+  'Git & GitHub': SiGithub,
+  'VS Code': VscVscode,
+  Postman: SiPostman,
+  'API Integration': LuPlug,
+};
+
+const SKILL_ROWS = [
+  {
+    direction: 'left',
+    items: [
+      'React.js',
+      'JavaScript',
+      'HTML5',
+      'CSS3',
+      'Responsive Design',
+      'Node.js',
+      'Express.js',
+      'Python',
+      'Django',
+      'FastAPI',
+      'LangChain',
+    ],
+  },
+  {
+    direction: 'right',
+    items: [
+      'LangGraph',
+      'REST APIs',
+      'MySQL',
+      'PostgreSQL',
+      'MongoDB',
+      'RabbitMQ',
+      'BullMQ',
+      'Git & GitHub',
+      'VS Code',
+      'Postman',
+      'API Integration',
+    ],
+  },
+];
+
+function SkillItem({ name }) {
+  const SkillIcon = SKILL_ICONS[name] || FiCircle;
+  return (
+    <div className="group inline-flex shrink-0 items-center gap-3 rounded-full border border-blue-500/20 bg-[#070b13]/80 px-5 py-3 text-sm sm:text-base font-medium text-gray-300 transition-all duration-300 hover:border-sky-400/60 hover:bg-blue-950/40 hover:text-white hover:shadow-[0_0_20px_rgba(56,189,248,0.18)]">
+      <SkillIcon
+        className="w-5 h-5 shrink-0 text-sky-400 group-hover:text-sky-300 group-hover:scale-110 transition-transform duration-300"
+        aria-hidden="true"
+      />
+      <span className="whitespace-nowrap">{name}</span>
+    </div>
+  );
+}
 
 export default function Skills() {
-  const skills = {
-    Frontend: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'Responsive Design'],
-    Backend: ['Node.js', 'Express.js', 'Python', 'Django', 'REST APIs'],
-    Database: ['MySQL', 'PostgreSQL', 'MongoDB', 'Apache Cassandra'],
-    Tools: ['Git & GitHub', 'VS Code', 'Postman', 'API Integration'],
-  };
-
   return (
-    <section id="skills" className="py-16 sm:py-20 px-4 sm:px-6">
+    <section id="skills" className="py-16 sm:py-20 px-4 sm:px-6 overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-14">
-          Technical Skills
-        </h2>
+        <div className="text-center mb-12">
+          <h2 className="text-3xl sm:text-4xl font-bold">
+            Technical Skills
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-gray-400">
+            Technologies &amp; tools I build with
+          </p>
+        </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          {Object.entries(skills).map(([category, items]) => (
-            <div
-              key={category}
-              className="skill-card group relative bg-[#050505] backdrop-blur-xl p-5 sm:p-7 rounded-[28px] border border-blue-500/30 shadow-[0_0_18px_rgba(0,112,255,0.08),inset_0_0_18px_rgba(0,112,255,0.025)] overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:border-blue-400/60 hover:shadow-[0_0_28px_rgba(0,112,255,0.2),inset_0_0_22px_rgba(0,112,255,0.06)]"
-            >
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(0,112,255,0.10),transparent_48%)] opacity-60 group-hover:opacity-100 transition duration-500"></div>
-
-              <h3 className="text-xl sm:text-2xl font-bold mb-6 relative z-10 flex items-center gap-2">
-                {category === 'Frontend' && (
-                  <LuCodeXml className="w-6 h-6" aria-hidden="true" />
-                )}
-                {category === 'Backend' && (
-                  <LuServer className="w-6 h-6" aria-hidden="true" />
-                )}
-                {category === 'Database' && (
-                  <LuDatabase className="w-6 h-6" aria-hidden="true" />
-                )}
-                {category === 'Tools' && (
-                  <LuSettings className="w-6 h-6" aria-hidden="true" />
-                )}
-                {category}
-              </h3>
-
-              <ul className="space-y-4 relative z-10">
-                {items.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-3 text-gray-400 group-hover:text-gray-200 transition duration-300"
+        <div className="relative space-y-5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+          {SKILL_ROWS.map((row, rowIndex) => (
+            <div key={rowIndex} className="marquee-row overflow-hidden py-1">
+              <div
+                className={`flex w-max ${
+                  row.direction === 'left'
+                    ? 'animate-marquee-left'
+                    : 'animate-marquee-right'
+                }`}
+              >
+                {[0, 1].map((dupIndex) => (
+                  <div
+                    key={dupIndex}
+                    aria-hidden={dupIndex === 1}
+                    className="flex shrink-0 items-center gap-4 pr-4"
                   >
-                    <FiCircle className="w-2 h-2 fill-current" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
+                    {row.items.map((item) => (
+                      <SkillItem key={`${dupIndex}-${item}`} name={item} />
+                    ))}
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
           ))}
         </div>

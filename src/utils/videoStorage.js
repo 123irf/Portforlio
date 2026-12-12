@@ -20,7 +20,8 @@ export const DEFAULT_PROJECTS = [
     id: 'kidzofi',
     title: 'Kidzofi',
     description:
-      'Developed and maintained features for an educational platform with responsive UI, scalable backend integration, and user-focused functionality.',
+      'A full-stack educational web platform built to deliver interactive learning experiences with a responsive, child-friendly interface. Engineered scalable REST APIs, user authentication, and relational data workflows using React, Node.js, PostgreSQL, and Tailwind CSS.',
+    alt: 'Kidzofi educational web application interface built with React, Node.js, and PostgreSQL',
     link: 'https://www.kidzofi.com/',
     github: '',
     image: kidzofiImage,
@@ -30,7 +31,8 @@ export const DEFAULT_PROJECTS = [
     id: 'b2b-ecommerce',
     title: 'B2B E-commerce Platform',
     description:
-      'Worked on a production-level B2B e-commerce platform with authentication, order workflows, payment integration, and shipment tracking.',
+      'A production-level B2B e-commerce and shipment tracking platform (befach.com) supporting enterprise authentication, multi-step order workflows, and secure Stripe payment integration. Built with Next.js, Express, MySQL, and REST APIs to handle high-volume wholesale transactions and real-time order tracking.',
+    alt: 'Befach B2B E-commerce and shipment tracking platform built with Next.js, Express, and MySQL',
     link: 'https://www.befach.com',
     github: '',
     image: ecommerceImage,
@@ -40,7 +42,8 @@ export const DEFAULT_PROJECTS = [
     id: 'url-shortener',
     title: 'Jewellory ERP',
     description:
-      'Developed a jewelry ERP management solution with inventory tracking, order management, customer billing, and analytics.',
+      'A full-stack jewelry ERP management system designed to streamline inventory tracking, custom order workflows, customer billing, and business analytics. Powered by Node.js, Express, MySQL, Redis caching, and secure REST APIs for fast, reliable daily operations.',
+    alt: 'Jewelry ERP dashboard showing inventory tracking, order management, and billing built with Node.js and MySQL',
     link: 'https://jewellary-erp-api.vercel.app/login',
     github: 'https://github.com/123irf',
     image: erpImage,
@@ -50,7 +53,8 @@ export const DEFAULT_PROJECTS = [
     id: 'staffing-app',
     title: 'Staffing & Manpower Solutions',
     description:
-      'Engineered a comprehensive staffing and manpower solutions platform featuring specialized recruitment services, industry workforce allocation, and interactive client inquiry workflows.',
+      'A modern staffing and manpower recruitment platform connecting businesses with specialized industry talent through streamlined workforce allocation and interactive client inquiry workflows. Developed with React, JavaScript (ES6+), and Tailwind CSS, and deployed on Vercel for fast, responsive performance.',
+    alt: 'Staffing and Manpower Solutions web application built with React and Tailwind CSS',
     link: 'https://staffing-app-nine.vercel.app/',
     github: 'https://github.com/123irf',
     image: staffingImage,

@@ -4,10 +4,17 @@ import {
   LuWebhook,
   LuPlug,
   LuListTodo,
+  LuBrainCircuit,
+  LuSparkles,
+  LuGitBranch,
+  LuLayers,
 } from 'react-icons/lu';
 import {
   SiReact,
+  SiVite,
+  SiRedux,
   SiJavascript,
+  SiTailwindcss,
   SiHtml5,
   SiCss,
   SiNodedotjs,
@@ -21,14 +28,21 @@ import {
   SiPostgresql,
   SiMongodb,
   SiRabbitmq,
+  SiDocker,
+  SiGithubactions,
+  SiVercel,
   SiGithub,
   SiPostman,
 } from 'react-icons/si';
 import { VscVscode } from 'react-icons/vsc';
 
 const SKILL_ICONS = {
-  'React.js': SiReact,
-  JavaScript: SiJavascript,
+  React: SiReact,
+  Vite: SiVite,
+  'Redux Toolkit': SiRedux,
+  'Redux Saga': LuLayers,
+  'JavaScript (ES6+)': SiJavascript,
+  'Tailwind CSS': SiTailwindcss,
   HTML5: SiHtml5,
   CSS3: SiCss,
   'Responsive Design': LuSmartphone,
@@ -37,51 +51,76 @@ const SKILL_ICONS = {
   Python: SiPython,
   Django: SiDjango,
   FastAPI: SiFastapi,
-  LangChain: SiLangchain,
-  LangGraph: SiLanggraph,
-  'REST APIs': LuWebhook,
-  MySQL: SiMysql,
-  PostgreSQL: SiPostgresql,
   MongoDB: SiMongodb,
+  PostgreSQL: SiPostgresql,
+  MySQL: SiMysql,
+  'REST APIs': LuWebhook,
   RabbitMQ: SiRabbitmq,
   BullMQ: LuListTodo,
+  LangChain: SiLangchain,
+  LangGraph: SiLanggraph,
+  'LLM Integration': LuBrainCircuit,
+  'Prompt Engineering': LuSparkles,
+  Docker: SiDocker,
+  'GitHub Actions / CI/CD': SiGithubactions,
+  Vercel: SiVercel,
   'Git & GitHub': SiGithub,
-  'VS Code': VscVscode,
+  Git: LuGitBranch,
   Postman: SiPostman,
+  'VS Code': VscVscode,
   'API Integration': LuPlug,
 };
 
-const SKILL_ROWS = [
+const SKILL_CATEGORIES = [
   {
-    direction: 'left',
+    title: 'Frontend',
     items: [
-      'React.js',
-      'JavaScript',
+      'React',
+      'Vite',
+      'Redux Toolkit',
+      'Redux Saga',
+      'JavaScript (ES6+)',
+      'Tailwind CSS',
       'HTML5',
       'CSS3',
       'Responsive Design',
-      'Node.js',
-      'Express.js',
-      'Python',
-      'Django',
-      'FastAPI',
-      'LangChain',
     ],
   },
   {
-    direction: 'right',
+    title: 'Backend & Databases',
     items: [
-      'LangGraph',
-      'REST APIs',
-      'MySQL',
-      'PostgreSQL',
+      'Node.js',
+      'Express.js',
+      'Python',
+      'FastAPI',
+      'Django',
       'MongoDB',
+      'PostgreSQL',
+      'MySQL',
+      'REST APIs',
       'RabbitMQ',
       'BullMQ',
-      'Git & GitHub',
-      'VS Code',
-      'Postman',
+    ],
+  },
+  {
+    title: 'AI & Agentic Workflows',
+    items: [
+      'LangChain',
+      'LangGraph',
+      'LLM Integration',
+      'Prompt Engineering',
       'API Integration',
+    ],
+  },
+  {
+    title: 'DevOps & Tools',
+    items: [
+      'Docker',
+      'GitHub Actions / CI/CD',
+      'Vercel',
+      'Git & GitHub',
+      'Postman',
+      'VS Code',
     ],
   },
 ];
@@ -89,7 +128,7 @@ const SKILL_ROWS = [
 function SkillItem({ name }) {
   const SkillIcon = SKILL_ICONS[name] || FiCircle;
   return (
-    <div className="group inline-flex shrink-0 items-center gap-3 rounded-full border border-blue-500/20 bg-[#070b13]/80 px-5 py-3 text-sm sm:text-base font-medium text-gray-300 transition-all duration-300 hover:border-sky-400/60 hover:bg-blue-950/40 hover:text-white hover:shadow-[0_0_20px_rgba(56,189,248,0.18)]">
+    <div className="group inline-flex items-center gap-3 rounded-full border border-blue-500/20 bg-[#070b13]/80 px-4 py-2.5 text-sm sm:text-base font-medium text-gray-300 transition-all duration-300 hover:border-sky-400/60 hover:bg-blue-950/40 hover:text-white hover:shadow-[0_0_20px_rgba(56,189,248,0.18)]">
       <SkillIcon
         className="w-5 h-5 shrink-0 text-sky-400 group-hover:text-sky-300 group-hover:scale-110 transition-transform duration-300"
         aria-hidden="true"
@@ -101,37 +140,29 @@ function SkillItem({ name }) {
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-16 sm:py-20 px-4 sm:px-6 overflow-hidden">
-      <div className="max-w-7xl mx-auto">
+    <section id="skills" className="py-16 sm:py-20 px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold">
             Technical Skills
           </h2>
           <p className="mt-3 text-sm sm:text-base text-gray-400">
-            Technologies &amp; tools I build with
+            Technologies &amp; tools I build production applications and AI agents with
           </p>
         </div>
 
-        <div className="relative space-y-5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          {SKILL_ROWS.map((row, rowIndex) => (
-            <div key={rowIndex} className="marquee-row overflow-hidden py-1">
-              <div
-                className={`flex w-max ${
-                  row.direction === 'left'
-                    ? 'animate-marquee-left'
-                    : 'animate-marquee-right'
-                }`}
-              >
-                {[0, 1].map((dupIndex) => (
-                  <div
-                    key={dupIndex}
-                    aria-hidden={dupIndex === 1}
-                    className="flex shrink-0 items-center gap-4 pr-4"
-                  >
-                    {row.items.map((item) => (
-                      <SkillItem key={`${dupIndex}-${item}`} name={item} />
-                    ))}
-                  </div>
+        <div className="grid gap-8 md:grid-cols-2">
+          {SKILL_CATEGORIES.map((category) => (
+            <div
+              key={category.title}
+              className="rounded-2xl border border-blue-500/20 bg-[#05090f]/80 p-6 sm:p-7"
+            >
+              <h3 className="text-lg sm:text-xl font-bold text-sky-300 mb-4">
+                {category.title}
+              </h3>
+              <div className="flex flex-wrap gap-3">
+                {category.items.map((item) => (
+                  <SkillItem key={item} name={item} />
                 ))}
               </div>
             </div>

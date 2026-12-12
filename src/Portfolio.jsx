@@ -62,9 +62,9 @@ export default function Portfolio() {
         <nav className="sticky top-0 z-50 border-b border-slate-700/80 bg-black">
           <div className="mx-auto flex min-h-[76px] max-w-[1500px] items-center justify-between px-4 sm:min-h-[88px] sm:px-10 lg:px-16">
             <div className="flex items-center gap-3 sm:gap-4">
-              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              <a href="#" className="text-2xl font-bold tracking-tight sm:text-3xl">
                 Mohd Irfan
-              </h1>
+              </a>
             </div>
 
             <div className="hidden items-center gap-5 text-base font-semibold text-gray-300 sm:flex sm:gap-7 lg:gap-9 lg:text-lg">
@@ -135,12 +135,15 @@ export default function Portfolio() {
 
           <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16 lg:gap-24">
             <div className="text-center md:text-left">
-              <h2 className="text-[clamp(2.5rem,10vw,8rem)] font-black leading-[0.95] tracking-[-0.06em] md:text-[clamp(3.5rem,8vw,8rem)]">
-                Mohd <span className="text-blue-500">Irfan</span>
-              </h2>
-              <p className="mt-3 text-[clamp(1.25rem,6vw,3.5rem)] font-bold leading-tight tracking-[-0.035em] text-gray-200 sm:mt-7 md:text-[clamp(1.7rem,4vw,3.5rem)]">
-                Full Stack Developer
-              </p>
+              <h1 className="text-[clamp(2.5rem,10vw,8rem)] font-black leading-[0.95] tracking-[-0.06em] md:text-[clamp(3.5rem,8vw,8rem)]">
+                <span className="block">
+                  Mohd <span className="text-blue-500">Irfan</span>
+                </span>
+                <span className="sr-only"> — </span>
+                <span className="mt-3 block text-[clamp(1.25rem,6vw,3.5rem)] font-bold leading-tight tracking-[-0.035em] text-gray-200 sm:mt-7 md:text-[clamp(1.7rem,4vw,3.5rem)]">
+                  Full Stack Developer &amp; AI Agent Engineer
+                </span>
+              </h1>
             </div>
             <HangingBadge className="mx-auto md:mx-0" />
           </div>
@@ -154,16 +157,14 @@ export default function Portfolio() {
             </h2>
 
             <p className="text-left sm:text-center text-base sm:text-lg md:text-xl leading-7 sm:leading-9 text-gray-300">
-              I am currently working as a{' '}
-              <span className="text-sky-400 font-semibold">Backend Developer</span>{' '}
-              at{' '}
-              <span className="text-sky-400 font-semibold">Befach International</span>,
-              developing scalable APIs, authentication systems, order workflows, and
-              real-time shipment tracking features for B2B applications. I am
-              actively looking for{' '}
+              I am Mohd Irfan, a BTech graduate and{' '}
               <span className="text-sky-400 font-semibold">Full Stack Developer</span>{' '}
-              opportunities to contribute my backend expertise while expanding my
-              frontend development skills.
+              specializing in production web applications and autonomous{' '}
+              <span className="text-sky-400 font-semibold">AI agents</span>. I
+              architect end-to-end systems using React, Node.js, Express, and
+              MongoDB alongside Python, FastAPI, LangChain, and LangGraph—taking
+              projects from REST API and database schema design to state
+              management and Dockerized CI/CD cloud deployments.
             </p>
           </div>
         </section>
@@ -273,7 +274,7 @@ export default function Portfolio() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-5">
               <div>
                 <h2 className="text-3xl sm:text-5xl font-black tracking-tight">
-                  Projects
+                  Featured Full Stack &amp; AI Projects
                 </h2>
                 <p className="mt-2 text-sm sm:text-base text-gray-400 max-w-xl">
                   Explore production applications with project images, technology stacks, and direct project links.
@@ -336,6 +337,7 @@ export default function Portfolio() {
                           href={project.link}
                           target="_blank"
                           rel="noreferrer"
+                          aria-label={`Visit live demo of ${project.title}`}
                           className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-[0_0_15px_rgba(0,112,255,0.3)] hover:from-blue-500 hover:to-sky-400 transition-all hover:scale-105 active:scale-95 cursor-pointer"
                         >
                           <span>Visit Project</span>
